@@ -18,9 +18,10 @@ public sealed class MailgunOpenApiClientUtil : IMailgunOpenApiClientUtil
 
     public MailgunOpenApiClientUtil(IMailgunOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<MailgunOpenApiClient>(async token =>
+        _client = new AsyncSingleton<MailgunOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IMailgunOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
