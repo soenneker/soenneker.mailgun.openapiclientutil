@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Mailgun.HttpClients" Version="11.0.229" />
+        <PackageReference Include="Soenneker.Mailgun.HttpClients" Version="11.0.230" />
         <PackageReference Include="Soenneker.Mailgun.OpenApiClient" Version="11.0.95" />
     </ItemGroup>
 </Project>
