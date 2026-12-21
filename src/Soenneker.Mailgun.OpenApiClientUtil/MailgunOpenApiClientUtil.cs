@@ -14,6 +14,7 @@ namespace Soenneker.Mailgun.OpenApiClientUtil;
 /// <inheritdoc cref="IMailgunOpenApiClientUtil" />
 public sealed class MailgunOpenApiClientUtil : IMailgunOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<MailgunOpenApiClient> _client;
 
     public MailgunOpenApiClientUtil(IMailgunOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class MailgunOpenApiClientUtil : IMailgunOpenApiClientUtil
             var clientProvider = (IMailgunOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new MailgunOpenApiClient(requestAdapter);
         });
